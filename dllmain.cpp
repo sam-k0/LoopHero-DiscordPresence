@@ -22,12 +22,12 @@ static void handleDiscordReady(const DiscordUser* connectedUser)
 {
     Misc::Print(std::format("Discord: connected to user {}#{}",
         connectedUser->username,
-        connectedUser->discriminator), CLR_BLUE);
+        connectedUser->discriminator), CLR_GREEN);
 }
 
 static void handleDiscordDisconnected(int errcode, const char* message)
 {
-    Misc::Print(std::format("Discord: disconnected ({}: {})", errcode, message));
+    Misc::Print(std::format("Discord: disconnected ({}: {})", errcode, message), CLR_RED);
 }
 
 
@@ -111,7 +111,6 @@ void InstallPatches() // Register Pre and Post patches here
     if (LHCore::pInstallPostPatch != nullptr && LHCore::pInstallPrePatch != nullptr)
     {
         LHCore::pInstallPostPatch(CodeExecuteCallback); // Method will run after CodeExecute
-        Misc::Print("Installed patch method(s)", CLR_AQUA);
     }
 
     // Config things
