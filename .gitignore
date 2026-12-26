@@ -70,3 +70,7 @@ Testing/
 .cache/
 /.vs
 /DiscordPresence/Release
+
+# Vendored Discord RPC binaries
+!lib/discord-rpc.dll
+!lib/discord-rpc.lib
